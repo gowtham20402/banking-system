@@ -1,0 +1,160 @@
+<div class="dashboard">
+  <div class="dashboard-header">
+    <h1>Welcome, {{ username }}!</h1>
+    <div class="header-buttons">
+      <button class="header-btn" (click)="toggleRefundTransactions()">
+        {{ showRefundTransactions ? 'Hide Transactions' : 'Transaction' }}
+      </button>
+      <button class="header-btn" (click)="toggleRatings()">
+        Show Rating
+      </button>
+      <button class="logout-btn" (click)="logout()">Logout</button>
+    </div>
+  </div>
+
+  <div class="dashboard-content">
+    <div class="section-header">
+      <h2>All Customers</h2>
+      <button class="refresh-btn" (click)="loadCustomers()" [disabled]="loading">
+        {{ loading ? 'Loading...' : 'Refresh' }}
+      </button>
+    </div>
+
+    <div *ngIf="loading" class="loading">Loading customers...</div>
+    <div *ngIf="error" class="error">{{ error }}</div>
+
+    <div *ngIf="!loading && !error">
+      <div *ngIf="customers.length === 0" class="no-data">No customers found.</div>
+      
+      <div *ngIf="customers.length > 0" class="customers-table">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Username</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>Date of Birth</th>
+              <th>Address</th>
+              <th>City</th>
+              <th>State</th>
+              <th>Zip Code</th>
+              <th>Account Number</th>
+              <th>Account Type</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let customer of customers">
+              <td>{{ customer.id }}</td>
+              <td>{{ customer.username }}</td>
+              <td>{{ customer.email }}</td>
+              <td>{{ customer.phone || 'N/A' }}</td>
+              <td>{{ customer.dateOfBirth || 'N/A' }}</td>
+              <td>{{ customer.address || 'N/A' }}</td>
+              <td>{{ customer.city || 'N/A' }}</td>
+              <td>{{ customer.state || 'N/A' }}</td>
+              <td>{{ customer.zipCode || 'N/A' }}</td>
+              <td>{{ customer.accountNumber || 'N/A' }}</td>
+              <td>{{ customer.accountType || 'N/A' }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div *ngIf="showRefundTransactions" class="refund-transactions-section">
+      <div class="section-header">
+        <h2>All Refund/Reversal Transactions</h2>
+        <button class="refresh-btn" (click)="loadRefundTransactions()" [disabled]="loadingTransactions">
+          {{ loadingTransactions ? 'Loading...' : 'Refresh' }}
+        </button>
+      </div>
+
+      <div>
+        <div *ngIf="loadingTransactions" class="loading">Loading refund transactions...</div>
+        <div *ngIf="!loadingTransactions && refundTransactions.length === 0" class="no-data">No refund/reversal transactions found.</div>
+        
+        <div *ngIf="!loadingTransactions && refundTransactions.length > 0" class="transactions-table">
+          <table>
+            <thead>
+              <tr>
+                <th>Transaction ID</th>
+                <th>Account Number</th>
+                <th>Type</th>
+                <th>Status</th>
+                <th>Amount</th>
+                <th>Transaction Date</th>
+                <th>Description</th>
+                <th>Reason</th>
+                <th>Original TXN ID</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let transaction of refundTransactions">
+                <td>{{ transaction.transactionId }}</td>
+                <td>{{ transaction.accountNumber }}</td>
+                <td>
+                  <span [class]="'badge badge-' + (transaction.transactionType === 'REVERSAL' ? 'reversal' : 'refund')">
+                    {{ transaction.transactionType }}
+                  </span>
+                </td>
+                <td>
+                  <span [class]="'badge badge-' + transaction.status.toLowerCase()">
+                    {{ transaction.status }}
+                  </span>
+                </td>
+                <td>${{ transaction.amount }}</td>
+                <td>{{ transaction.transactionDate | date:'short' }}</td>
+                <td>{{ transaction.description || 'N/A' }}</td>
+                <td>{{ transaction.reason || 'N/A' }}</td>
+                <td>{{ transaction.originalTransactionId || 'N/A' }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="showRatings" class="ratings-section">
+      <div class="section-header">
+        <h2>Customer Ratings and Reviews</h2>
+        <button class="refresh-btn" (click)="loadRatings()" [disabled]="loadingRatings">
+          {{ loadingRatings ? 'Loading...' : 'Refresh' }}
+        </button>
+      </div>
+
+      <div *ngIf="loadingRatings" class="loading">Loading ratings...</div>
+      <div *ngIf="!loadingRatings && ratings.length === 0" class="no-data">No ratings found.</div>
+      
+      <div *ngIf="!loadingRatings && ratings.length > 0" class="ratings-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Customer</th>
+              <th>Rating</th>
+              <th>Review</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let rating of ratings">
+              <td>{{ rating.username }}</td>
+              <td>
+                <div class="rating-display">
+                  <span *ngFor="let i of [1,2,3,4,5]" 
+                        [class]="'star ' + (i <= rating.rating ? 'filled' : '')">
+                    ★
+                  </span>
+                  <span class="rating-value">({{ rating.rating }}/5)</span>
+                </div>
+              </td>
+              <td>{{ rating.review || 'No review provided' }}</td>
+              <td>{{ rating.createdAt | date:'short' }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+

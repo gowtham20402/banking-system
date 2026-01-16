@@ -1,0 +1,16 @@
+h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.back-btn {
+  width: 100%;
+  margin-top: 10px;
+  background-color: #6c757d;
+}
+
+.back-btn:hover:not(:disabled) {
+  background-color: #5a6268;
+}
+

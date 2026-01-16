@@ -1,0 +1,140 @@
+<div class="form-container">
+  <h2>Register (Customer Only)</h2>
+  <form (ngSubmit)="onSubmit()" #registerForm="ngForm">
+    <h3>Primary Account Holder Details</h3>
+    
+    <div class="form-group">
+      <label for="username">Username: <span class="required">*</span></label>
+      <input type="text" id="username" [(ngModel)]="username" name="username" [disabled]="loading" required>
+    </div>
+    
+    <div class="form-group">
+      <label for="password">Password: <span class="required">*</span></label>
+      <input type="password" id="password" [(ngModel)]="password" name="password" [disabled]="loading" required>
+    </div>
+    
+    <div class="form-group">
+      <label for="email">Email: <span class="required">*</span></label>
+      <input type="email" id="email" [(ngModel)]="email" name="email" [disabled]="loading" required>
+    </div>
+    
+    <div class="form-group">
+      <label for="phone">Phone: <span class="required">*</span></label>
+      <input type="tel" id="phone" [(ngModel)]="phone" name="phone" [disabled]="loading" required>
+    </div>
+    
+    <div class="form-group">
+      <label for="dateOfBirth">Date of Birth: <span class="required">*</span></label>
+      <input type="date" id="dateOfBirth" [(ngModel)]="dateOfBirth" name="dateOfBirth" [disabled]="loading" required>
+    </div>
+    
+    <div class="form-group">
+      <label for="address">Address: <span class="required">*</span></label>
+      <input type="text" id="address" [(ngModel)]="address" name="address" [disabled]="loading" required>
+    </div>
+    
+    <div class="form-row">
+      <div class="form-group">
+        <label for="city">City: <span class="required">*</span></label>
+        <input type="text" id="city" [(ngModel)]="city" name="city" [disabled]="loading" required>
+      </div>
+      
+      <div class="form-group">
+        <label for="state">State: <span class="required">*</span></label>
+        <input type="text" id="state" [(ngModel)]="state" name="state" [disabled]="loading" required>
+      </div>
+      
+      <div class="form-group">
+        <label for="zipCode">Zip Code: <span class="required">*</span></label>
+        <input type="text" id="zipCode" [(ngModel)]="zipCode" name="zipCode" [disabled]="loading" required>
+      </div>
+    </div>
+
+    <h3>Account Type</h3>
+    <div class="form-group">
+      <label for="accountType">Account Type: <span class="required">*</span></label>
+      <select id="accountType" [(ngModel)]="accountType" name="accountType" [disabled]="loading" (change)="onAccountTypeChange()" required>
+        <option value="SELF">Self Account</option>
+        <option value="JOINT">Joint Account</option>
+      </select>
+    </div>
+
+    <div *ngIf="accountType === 'JOINT'" class="joint-account-section">
+      <h3>Joint Account Holders</h3>
+      <div class="form-group">
+        <label for="numberOfJointHolders">Number of Joint Holders (Max 2): <span class="required">*</span></label>
+        <input type="number" id="numberOfJointHolders" [(ngModel)]="numberOfJointHolders" 
+               name="numberOfJointHolders" min="1" max="2" [disabled]="loading" 
+               (change)="onNumberOfJointHoldersChange()" required>
+      </div>
+
+      <div *ngFor="let jointHolder of jointHolders; let i = index" class="joint-holder-form">
+        <h4>Joint Holder {{ i + 1 }}</h4>
+        
+        <div class="form-group">
+          <label [for]="'jh-username-' + i">Username: <span class="required">*</span></label>
+          <input type="text" [id]="'jh-username-' + i" [(ngModel)]="jointHolder.username" 
+                 [name]="'jh-username-' + i" [disabled]="loading" required>
+        </div>
+        
+        <div class="form-group">
+          <label [for]="'jh-password-' + i">Password: <span class="required">*</span></label>
+          <input type="password" [id]="'jh-password-' + i" [(ngModel)]="jointHolder.password" 
+                 [name]="'jh-password-' + i" [disabled]="loading" required>
+        </div>
+        
+        <div class="form-group">
+          <label [for]="'jh-email-' + i">Email: <span class="required">*</span></label>
+          <input type="email" [id]="'jh-email-' + i" [(ngModel)]="jointHolder.email" 
+                 [name]="'jh-email-' + i" [disabled]="loading" required>
+        </div>
+        
+        <div class="form-group">
+          <label [for]="'jh-phone-' + i">Phone: <span class="required">*</span></label>
+          <input type="tel" [id]="'jh-phone-' + i" [(ngModel)]="jointHolder.phone" 
+                 [name]="'jh-phone-' + i" [disabled]="loading" required>
+        </div>
+        
+        <div class="form-group">
+          <label [for]="'jh-dateOfBirth-' + i">Date of Birth: <span class="required">*</span></label>
+          <input type="date" [id]="'jh-dateOfBirth-' + i" [(ngModel)]="jointHolder.dateOfBirth" 
+                 [name]="'jh-dateOfBirth-' + i" [disabled]="loading" required>
+        </div>
+        
+        <div class="form-group">
+          <label [for]="'jh-address-' + i">Address: <span class="required">*</span></label>
+          <input type="text" [id]="'jh-address-' + i" [(ngModel)]="jointHolder.address" 
+                 [name]="'jh-address-' + i" [disabled]="loading" required>
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label [for]="'jh-city-' + i">City: <span class="required">*</span></label>
+            <input type="text" [id]="'jh-city-' + i" [(ngModel)]="jointHolder.city" 
+                   [name]="'jh-city-' + i" [disabled]="loading" required>
+          </div>
+          
+          <div class="form-group">
+            <label [for]="'jh-state-' + i">State: <span class="required">*</span></label>
+            <input type="text" [id]="'jh-state-' + i" [(ngModel)]="jointHolder.state" 
+                   [name]="'jh-state-' + i" [disabled]="loading" required>
+          </div>
+          
+          <div class="form-group">
+            <label [for]="'jh-zipCode-' + i">Zip Code: <span class="required">*</span></label>
+            <input type="text" [id]="'jh-zipCode-' + i" [(ngModel)]="jointHolder.zipCode" 
+                   [name]="'jh-zipCode-' + i" [disabled]="loading" required>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button type="submit" [disabled]="loading">{{ loading ? 'Registering...' : 'Register' }}</button>
+    <div *ngIf="error" class="error">{{ error }}</div>
+    <div *ngIf="success" class="success">{{ success }}</div>
+    <div style="margin-top: 15px; text-align: center;">
+      <a routerLink="/login" class="link" (click)="navigateToLogin($event)">Already have an account? Login here</a>
+    </div>
+  </form>
+</div>
+
